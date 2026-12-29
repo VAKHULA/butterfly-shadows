@@ -16,6 +16,8 @@
 
 **Превʼю:** https://vakhula.github.io/butterfly-shadows/
 
+**Натхнення:** [Shadows makes butterflies!](https://www.reddit.com/r/oddlysatisfying/comments/1m0amth/shadows_makes_butterflies/) від u/na7oul на r/oddlysatisfying
+
 ```
 index.html     сторінка та import map з версією three.js
 css/style.css  усі стилі

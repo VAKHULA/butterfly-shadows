@@ -16,6 +16,8 @@ Plain HTML, CSS and one JavaScript module. [three.js](https://threejs.org) comes
 
 **Live preview:** https://vakhula.github.io/butterfly-shadows/
 
+**Inspired by:** [Shadows makes butterflies!](https://www.reddit.com/r/oddlysatisfying/comments/1m0amth/shadows_makes_butterflies/) by u/na7oul on r/oddlysatisfying
+
 ```
 index.html     page and the import map with the three.js version
 css/style.css  all styles
