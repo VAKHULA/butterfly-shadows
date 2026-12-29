@@ -1,18 +1,53 @@
 **English** · [Українська](README.uk.md)
 
-# GitHub Pages starter
+# Butterfly shadows
 
-Plain HTML. No libraries and no build step: Yarn is only used for the local dev server.
+There are no butterflies here, only single wings that stick out of a wall. Two coloured lights swing in opposite directions, and the shadows they cast turn each wing into a pair.
 
-**Live preview:** https://vakhula.github.io/github-pages-starter/
+Drag to look at the wall from the side, scroll to zoom, change the light colours in the panel.
+
+Plain HTML, CSS and one JavaScript module. [three.js](https://threejs.org) comes from a CDN and there is no build step: Yarn is only used for the local dev server.
+
+<p align="center">
+  <a href="https://vakhula.github.io/butterfly-shadows/">
+    <img src="shadows.webp" alt="A bulb swings in front of a wall, and amber and blue shadows of single wings move like butterflies: open the live version" width="100%">
+  </a>
+</p>
+
+**Live preview:** https://vakhula.github.io/butterfly-shadows/
 
 ```
-index.html     home page
+index.html     page and the import map with the three.js version
+css/style.css  all styles
+js/main.js     3D scene, lights and the swing
+assets/        wing and bulb models
+shadows.webp   looped animation for this README
+preview.jpg    picture for link previews
 404.html       "page not found" page
 package.json   dev server (five-server)
 .nvmrc         Node.js version (26)
 .nojekyll      tells GitHub to publish the files as they are
 ```
+
+## How it works
+
+- **Shadows:** each light casts the shadow of a wing away from itself, so the two shadows spread apart. A shadow is lit only by the other light, so it takes that light's colour.
+- **Swing:** the lights move left and right along the same sine wave, one of them mirrored. The bulb swings with the first light.
+- **Layout:** the wings are scattered at random, so every reload gives a new picture.
+
+## Settings
+
+They are constants at the start of `js/main.js`:
+
+| Constant | Value | What it changes |
+| --- | --- | --- |
+| `WINGS` | `10` | number of wings |
+| `SPREAD` | `6` | side of the square the wings are scattered over |
+| `LIGHT_SWING` | `3` | how far the lights move to each side |
+| `BULB_SWING` | `0.5` | how far the bulb tilts, in radians |
+| `colors` | `#ffbf00`, `#06a8c4` | starting colours of the lights |
+
+To update three.js, change the version in both lines of the import map in `index.html`.
 
 ## Dev server
 
@@ -34,38 +69,16 @@ Then start it:
 yarn dev
 ```
 
-It opens `http://localhost:5500` and reloads the page every time you save a file.
-
-## Add a page
-
-1. Copy an existing page: `cp index.html about.html`
-2. In the new file, change the `<title>`, the `<h1>` and the text.
-3. Link to it from `index.html`: `<a href="about.html">About</a>`
+It opens `http://localhost:5500` and reloads the page every time you save a file. Opening `index.html` directly from the disk doesn't work: browsers block modules there.
 
 ## Publish
 
-Once:
+GitHub Pages publishes the `main` branch: every push updates the site in about a minute.
 
-1. Create a public repository on github.com and push the files:
-   ```sh
-   git init -b main
-   git add -A && git commit -m "First version"
-   git remote add origin https://github.com/<username>/<repository>.git
-   git push -u origin main
-   ```
-2. On GitHub, open Settings → Pages → *Deploy from a branch* → `main` → `/ (root)` → Save.
+In a copy of this repository, turn it on once: Settings → Pages → *Deploy from a branch* → `main` → `/ (root)` → Save.
 
-The site goes live at `https://<username>.github.io/<repository>/` in about a minute.
+If the repository has a different name or the site gets its own domain, change the `/butterfly-shadows/` links in `404.html` and the `og:` addresses in `index.html`.
 
-After that, publish every change with:
+## Credits
 
-```sh
-git add -A && git commit -m "Describe the change" && git push
-```
-
-## Tips
-
-- **Different repository name:** the links in `404.html` point to `/github-pages-starter/`. Replace it with `/<repository>/`, or with `/` for a custom domain or a site at the root.
-- **Images:** put them next to the pages and use `<img src="photo.jpg" alt="…">`.
-- **Custom domain:** add a file named `CNAME` that contains the domain, for example `example.com`.
-- **Site at the root** `https://<username>.github.io/`: name the repository `<username>.github.io`.
+- Project structure: [github-pages-starter](https://github.com/VAKHULA/github-pages-starter).
