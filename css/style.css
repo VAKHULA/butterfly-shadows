@@ -7,20 +7,3 @@ body {
 canvas {
   display: block;
 }
-
-.site-footer {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  padding: 0.75rem 1rem;
-  color: #999;
-  font: 0.7rem/1.5 system-ui, sans-serif;
-}
-
-.site-footer p {
-  margin: 0;
-}
-
-.site-footer a {
-  color: inherit;
-}

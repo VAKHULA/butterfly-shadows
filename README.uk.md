@@ -22,7 +22,8 @@
 index.html     сторінка та import map з версією three.js
 css/style.css  усі стилі
 js/main.js     3D-сцена, світло і гойдання
-assets/        моделі крила й лампи
+js/wing.js     контур крила
+js/lamp.js     дріт, патрон, скло, нитка розжарення і сяйво
 shadows.webp   зациклена анімація для цього README
 preview.jpg    картинка для превʼю посилань
 404.html       сторінка «не знайдено»
@@ -35,6 +36,7 @@ package.json   dev-сервер (five-server)
 
 - **Тіні:** тінь крила падає в протилежний від джерела світла бік, тож дві тіні розходяться. Тінь освітлює тільки друге джерело, тому вона набуває його кольору.
 - **Гойдання:** джерела світла рухаються ліворуч і праворуч за однією синусоїдою, одне з них дзеркально. Лампа гойдається разом із першим.
+- **Моделі:** файлів моделей немає. Крило — це плаский контур із кривих, а лампу складено з простих точених форм, усе в коді.
 - **Розташування:** крила розкидано випадково, тож після кожного перезавантаження картинка нова.
 
 ## Налаштування
@@ -46,7 +48,7 @@ package.json   dev-сервер (five-server)
 | `WINGS` | `10` | кількість крил |
 | `SPREAD` | `6` | сторона квадрата, в якому розкидано крила |
 | `LIGHT_SWING` | `3` | як далеко світло відходить у кожен бік |
-| `BULB_SWING` | `0.5` | як сильно нахиляється лампа, в радіанах |
+| `LAMP_SWING` | `0.5` | як сильно нахиляється лампа, в радіанах |
 | `colors` | `#ffbf00`, `#06a8c4` | початкові кольори світла |
 
 Щоб оновити three.js, змініть версію в обох рядках import map в `index.html`.
@@ -83,6 +85,4 @@ GitHub Pages публікує гілку `main`: кожен push оновлює 
 
 ## Автори
 
-- Крило: вирізано з моделі [Animated Butterfly](https://sketchfab.com/3d-models/animated-butterfly-d4fbcbaab845402999f30c5aa75851e6) від [Artistic_side](https://sketchfab.com/leorehman333), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Зміни: одне крило замість цілого метелика, без текстури й анімації.
-- Лампа: [Vintage incandescent lamp](https://www.blenderkit.com/asset-gallery-detail/3918ec8a-2f5f-4cc5-a8c3-6d61c23642f3/) від [Oleksii Humeniuk](https://www.artstation.com/zloy-caleb), [BlenderKit Royalty Free](https://www.blenderkit.com/docs/licenses/).
 - Структура проєкту: [github-pages-starter](https://github.com/VAKHULA/github-pages-starter).

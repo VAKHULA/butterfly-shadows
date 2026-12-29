@@ -22,7 +22,8 @@ Plain HTML, CSS and one JavaScript module. [three.js](https://threejs.org) comes
 index.html     page and the import map with the three.js version
 css/style.css  all styles
 js/main.js     3D scene, lights and the swing
-assets/        wing and bulb models
+js/wing.js     shape of the wing
+js/lamp.js     cord, socket, glass, filament and glow
 shadows.webp   looped animation for this README
 preview.jpg    picture for link previews
 404.html       "page not found" page
@@ -34,7 +35,8 @@ package.json   dev server (five-server)
 ## How it works
 
 - **Shadows:** each light casts the shadow of a wing away from itself, so the two shadows spread apart. A shadow is lit only by the other light, so it takes that light's colour.
-- **Swing:** the lights move left and right along the same sine wave, one of them mirrored. The bulb swings with the first light.
+- **Swing:** the lights move left and right along the same sine wave, one of them mirrored. The lamp swings with the first light.
+- **Models:** there are no model files. The wing is a flat outline made of curves, and the lamp is put together from simple turned shapes, all in code.
 - **Layout:** the wings are scattered at random, so every reload gives a new picture.
 
 ## Settings
@@ -46,7 +48,7 @@ They are constants at the start of `js/main.js`:
 | `WINGS` | `10` | number of wings |
 | `SPREAD` | `6` | side of the square the wings are scattered over |
 | `LIGHT_SWING` | `3` | how far the lights move to each side |
-| `BULB_SWING` | `0.5` | how far the bulb tilts, in radians |
+| `LAMP_SWING` | `0.5` | how far the lamp tilts, in radians |
 | `colors` | `#ffbf00`, `#06a8c4` | starting colours of the lights |
 
 To update three.js, change the version in both lines of the import map in `index.html`.
@@ -83,6 +85,4 @@ If the repository has a different name or the site gets its own domain, change t
 
 ## Credits
 
-- Wing: cut out of [Animated Butterfly](https://sketchfab.com/3d-models/animated-butterfly-d4fbcbaab845402999f30c5aa75851e6) by [Artistic_side](https://sketchfab.com/leorehman333), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: one wing instead of the whole butterfly, no texture, no animation.
-- Lamp: [Vintage incandescent lamp](https://www.blenderkit.com/asset-gallery-detail/3918ec8a-2f5f-4cc5-a8c3-6d61c23642f3/) by [Oleksii Humeniuk](https://www.artstation.com/zloy-caleb), [BlenderKit Royalty Free](https://www.blenderkit.com/docs/licenses/).
 - Project structure: [github-pages-starter](https://github.com/VAKHULA/github-pages-starter).

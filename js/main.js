@@ -1,13 +1,14 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { GUI } from 'three/addons/libs/lil-gui.module.min.js'
+import { createLamp } from './lamp.js'
+import { createWingGeometry } from './wing.js'
 
 const WINGS = 10
 const SPREAD = 6 // side of the square the wings are scattered over
 const WALL = 10 // side of the wall
 const LIGHT_SWING = 3 // how far the lights move to each side
-const BULB_SWING = 0.5 // how far the bulb tilts, in radians
+const LAMP_SWING = 0.5 // how far the lamp tilts, in radians
 const FOV = 45
 const DISTANCE = 15 // from the camera to the wall
 const MIN_VIEW_WIDTH = 7.5 // narrow screens zoom out until this much of the wall fits
@@ -49,10 +50,21 @@ gui.addColor(colors, 'light1').name('Light 1').onChange((color) => light1.color.
 gui.addColor(colors, 'light2').name('Light 2').onChange((color) => light2.color.set(color))
 if (window.innerWidth < 600) gui.close()
 
-// The bulb hangs from this point and swings around it.
-const pendulum = new THREE.Group()
-pendulum.position.y = 3
-scene.add(pendulum)
+const lamp = createLamp()
+lamp.position.set(0, 3, 3)
+scene.add(lamp)
+
+// Only one wing each: it sticks out of the wall, and the lights draw the pair.
+const random = (range) => (Math.random() - 0.5) * range
+const wingGeometry = createWingGeometry()
+for (let i = 0; i < WINGS; i++) {
+  const wing = new THREE.Mesh(wingGeometry, white)
+  wing.position.set(random(SPREAD), random(SPREAD), 0)
+  wing.rotation.z = random(1)
+  wing.scale.setScalar(0.5)
+  wing.castShadow = true
+  scene.add(wing)
+}
 
 function resize() {
   const { innerWidth: width, innerHeight: height } = window
@@ -69,36 +81,9 @@ resize()
 
 renderer.setAnimationLoop((time) => {
   const swing = Math.sin(time / 1000)
-  pendulum.rotation.z = swing * BULB_SWING
+  lamp.rotation.z = swing * LAMP_SWING
   light1.position.x = swing * LIGHT_SWING
   light2.position.x = -swing * LIGHT_SWING // the opposite way, so each wing gets a shadow on both sides
   controls.update()
   renderer.render(scene, camera)
 })
-
-const random = (range) => (Math.random() - 0.5) * range
-
-try {
-  const loader = new GLTFLoader()
-  const [bulb, wing] = await Promise.all([
-    loader.loadAsync('assets/bulb.glb'),
-    loader.loadAsync('assets/wing.glb')
-  ])
-
-  bulb.scene.position.z = 3
-  bulb.scene.scale.setScalar(4)
-  pendulum.add(bulb.scene)
-
-  // Only one wing each: it sticks out of the wall, and the lights draw the pair.
-  const { geometry } = wing.scene.getObjectByName('Plane')
-  for (let i = 0; i < WINGS; i++) {
-    const mesh = new THREE.Mesh(geometry, white)
-    mesh.position.set(random(SPREAD), random(SPREAD), 0)
-    mesh.rotation.set(-Math.PI / 2, random(1), Math.PI / 2)
-    mesh.scale.setScalar(0.5)
-    mesh.castShadow = true
-    scene.add(mesh)
-  }
-} catch (error) {
-  console.error('Could not load the models:', error)
-}
