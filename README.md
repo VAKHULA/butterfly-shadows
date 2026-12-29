@@ -83,4 +83,6 @@ If the repository has a different name or the site gets its own domain, change t
 
 ## Credits
 
+- Wing: cut out of [Animated Butterfly](https://sketchfab.com/3d-models/animated-butterfly-d4fbcbaab845402999f30c5aa75851e6) by [Artistic_side](https://sketchfab.com/leorehman333), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: one wing instead of the whole butterfly, no texture, no animation.
+- Lamp: [Vintage incandescent lamp](https://www.blenderkit.com/asset-gallery-detail/3918ec8a-2f5f-4cc5-a8c3-6d61c23642f3/) by [Oleksii Humeniuk](https://www.artstation.com/zloy-caleb), [BlenderKit Royalty Free](https://www.blenderkit.com/docs/licenses/).
 - Project structure: [github-pages-starter](https://github.com/VAKHULA/github-pages-starter).
